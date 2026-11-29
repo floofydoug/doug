@@ -274,19 +274,31 @@
   .stay .tag span:last-child { color: var(--dim); letter-spacing: .14em; }
   .stay h3 { font: 800 22px/1.2 var(--display); letter-spacing: -.02em; margin: 14px 0 6px; }
   .stay .town { font: 600 13px/1.4 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ice); margin: 0 0 14px; }
-  .thumbs { display: grid; grid-template-columns: 2fr 1fr; grid-template-rows: 1fr 1fr; gap: 6px; aspect-ratio: 3 / 2; margin-bottom: 16px; }
-  .thumbs a { display: block; overflow: hidden; background: var(--wall); }
-  .thumbs a:first-child { grid-row: 1 / 3; }
+  .thumbs { display: grid; grid-template-columns: 2fr 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 6px; aspect-ratio: 2 / 1; margin-bottom: 16px; }
+  .thumbs button { display: block; overflow: hidden; background: var(--wall); border: 0; padding: 0; cursor: zoom-in; }
+  .thumbs button:first-child { grid-row: 1 / 3; }
   .thumbs img { display: block; width: 100%; height: 100%; object-fit: cover; }
   .stay ul { list-style: none; margin: 0 0 18px; padding: 0; font-size: 15px; line-height: 1.5; color: #c3cbdc; }
   .stay li { padding: 6px 0; border-bottom: 1px solid rgba(217,232,255,.08); }
   .stay li b { color: var(--snow); font-weight: 600; }
   .stay .acts { margin-top: auto; display: grid; gap: 10px; }
-  .stay .vote { display: block; text-align: center; background: var(--snow); color: var(--void); text-decoration: none; border-radius: 2px; font: 600 13px/1 var(--mono); letter-spacing: .24em; text-transform: uppercase; padding: 16px 12px; }
-  .stay.picked .vote { background: var(--amber); }
-  .stay .see { text-align: center; font: 500 12px/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; padding: 8px; }
+  .stay .vote { display: block; width: 100%; text-align: center; background: var(--snow); color: var(--void); border: 0; border-radius: 2px; font: 600 13px/1 var(--mono); letter-spacing: .24em; text-transform: uppercase; padding: 16px 12px; cursor: pointer; }
+  .stay .vote.confirm { background: var(--amber); }
+  .stay .vote:disabled { cursor: default; opacity: .35; }
+  .stay.picked .vote { background: var(--amber); opacity: 1; }
+  .stay .see { background: none; border: 0; color: var(--ice); text-decoration: underline; cursor: pointer; text-align: center; font: 500 12px/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; padding: 8px; }
   .votehelp { font: 400 14px/1.6 var(--mono); color: var(--dim); margin: 22px 0 0; }
-  .votehelp button { background: none; border: 0; padding: 0; color: var(--ice); font: inherit; text-decoration: underline; cursor: pointer; }
+  .votehelp.done { color: #8fe0ad; }
+  .votehelp.err { color: var(--amber); }
+
+  /* photo viewer */
+  .lb { position: fixed; inset: 0; z-index: 80; background: rgba(4,5,8,.96); display: grid; grid-template-rows: auto 1fr auto; touch-action: pan-y; }
+  .lb-top { display: flex; justify-content: space-between; align-items: center; padding: 14px 18px; font: 500 12px/1 var(--mono); letter-spacing: .2em; text-transform: uppercase; color: var(--dim); }
+  .lb button { background: none; border: 1px solid var(--line); color: var(--snow); font: 500 12px/1 var(--mono); letter-spacing: .2em; text-transform: uppercase; padding: 12px 16px; cursor: pointer; }
+  .lb-stage { min-height: 0; display: grid; place-items: center; padding: 0 12px; }
+  .lb-stage img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
+  .lb-nav { display: flex; justify-content: center; gap: 12px; padding: 14px 18px calc(18px + env(safe-area-inset-bottom)); }
+  .lb-nav button { min-width: 120px; }
 
   footer { padding: 70px 0 110px; text-align: center; border-top: 1px solid var(--line); }
   footer p { font: 400 13px/1.7 var(--mono); color: var(--dim-2); letter-spacing: .08em; margin: 0 0 18px; }
@@ -377,43 +389,42 @@
       <p class="sub">Three nights, Thu Jan 7 to Sun Jan 10. Pick one.</p>
     </div>
     <div class="stays reveal">
-      <article class="stay" data-vote="1" data-msg="My vote for Colorado: Option 1, the Silverthorne townhome with the private rooftop hot tub (Airbnb).">
-        <div class="tag"><span>Option 1</span><span>Airbnb</span></div>
+      <article class="stay" data-vote="1" data-photos="46">
+        <div class="tag"><span>Option 1</span><span>46 photos</span></div>
         <h3>Luxury townhome with a private rooftop hot tub</h3>
         <p class="town">Silverthorne, Colorado</p>
-        <div class="thumbs"><a href="https://www.airbnb.com/rooms/1792901932022618625?adults=2&amp;check_in=2027-01-07&amp;check_out=2027-01-10" target="_blank" rel="noopener"><img src="https://a0.muscache.com/im/pictures/hosting/Hosting-1792901932022618625/original/cc16ec6a-5977-42c8-9d84-856ba80763f9.jpeg?im_w=720" alt="Option 1 photo 1" loading="lazy" referrerpolicy="no-referrer"></a><a href="https://www.airbnb.com/rooms/1792901932022618625?adults=2&amp;check_in=2027-01-07&amp;check_out=2027-01-10" target="_blank" rel="noopener"><img src="https://a0.muscache.com/im/pictures/hosting/Hosting-1792901932022618625/original/326af47e-f006-4318-9ab1-ab398bb915e3.jpeg?im_w=720" alt="Option 1 photo 2" loading="lazy" referrerpolicy="no-referrer"></a><a href="https://www.airbnb.com/rooms/1792901932022618625?adults=2&amp;check_in=2027-01-07&amp;check_out=2027-01-10" target="_blank" rel="noopener"><img src="https://a0.muscache.com/im/pictures/hosting/Hosting-1792901932022618625/original/c8795698-d758-40d5-b992-759c0532162a.jpeg?im_w=720" alt="Option 1 photo 3" loading="lazy" referrerpolicy="no-referrer"></a></div>
+        <div class="thumbs"><button type="button" data-photo="1" aria-label="Option 1, photo 1 of 46"><img src="img/s1-1.jpg" alt="" loading="lazy"></button><button type="button" data-photo="2" aria-label="Option 1, photo 2 of 46"><img src="img/s1-2.jpg" alt="" loading="lazy"></button><button type="button" data-photo="3" aria-label="Option 1, photo 3 of 46"><img src="img/s1-3.jpg" alt="" loading="lazy"></button><button type="button" data-photo="4" aria-label="Option 1, photo 4 of 46"><img src="img/s1-4.jpg" alt="" loading="lazy"></button><button type="button" data-photo="5" aria-label="Option 1, photo 5 of 46"><img src="img/s1-5.jpg" alt="" loading="lazy"></button></div>
         <ul><li>3 bedrooms, 3.5 baths</li><li>In Silverthorne.</li><li>Looks pretty new. Only has 1 review though.</li><li>Might have the best hot tub view.</li></ul>
         <div class="acts">
-          <a class="vote" href="sms:?&body=My%20vote%20for%20Colorado%3A%20Option%201%2C%20the%20Silverthorne%20townhome%20with%20the%20private%20rooftop%20hot%20tub%20%28Airbnb%29.">Vote for this one</a>
-          <a class="see" href="https://www.airbnb.com/rooms/1792901932022618625?adults=2&amp;check_in=2027-01-07&amp;check_out=2027-01-10" target="_blank" rel="noopener">See the listing on Airbnb</a>
+          <button type="button" class="vote">Vote for this one</button>
+          <button type="button" class="see" data-photo="1">See all 46 photos</button>
         </div>
       </article>
-      <article class="stay" data-vote="2" data-msg="My vote for Colorado: Option 2, the modern Silverthorne townhome with the rooftop hot tub and garage (Airbnb).">
-        <div class="tag"><span>Option 2</span><span>Airbnb</span></div>
+      <article class="stay" data-vote="2" data-photos="32">
+        <div class="tag"><span>Option 2</span><span>32 photos</span></div>
         <h3>Modern townhome, rooftop hot tub, garage</h3>
         <p class="town">Silverthorne, Colorado</p>
-        <div class="thumbs"><a href="https://www.airbnb.com/rooms/890524828509549914?adults=2&amp;check_in=2027-01-07&amp;check_out=2027-01-10" target="_blank" rel="noopener"><img src="https://a0.muscache.com/im/pictures/prohost-api/Hosting-890524828509549914/original/7b024772-23dc-4547-be5e-2ffe675c927f.jpeg?im_w=720" alt="Option 2 photo 1" loading="lazy" referrerpolicy="no-referrer"></a><a href="https://www.airbnb.com/rooms/890524828509549914?adults=2&amp;check_in=2027-01-07&amp;check_out=2027-01-10" target="_blank" rel="noopener"><img src="https://a0.muscache.com/im/pictures/prohost-api/Hosting-890524828509549914/original/0c648023-f04d-4786-8a04-9aa248974dff.jpeg?im_w=720" alt="Option 2 photo 2" loading="lazy" referrerpolicy="no-referrer"></a><a href="https://www.airbnb.com/rooms/890524828509549914?adults=2&amp;check_in=2027-01-07&amp;check_out=2027-01-10" target="_blank" rel="noopener"><img src="https://a0.muscache.com/im/pictures/prohost-api/Hosting-890524828509549914/original/0e524489-d4f0-46d0-8693-f75dd05bb5c8.jpeg?im_w=720" alt="Option 2 photo 3" loading="lazy" referrerpolicy="no-referrer"></a></div>
+        <div class="thumbs"><button type="button" data-photo="1" aria-label="Option 2, photo 1 of 32"><img src="img/s2-1.jpg" alt="" loading="lazy"></button><button type="button" data-photo="2" aria-label="Option 2, photo 2 of 32"><img src="img/s2-2.jpg" alt="" loading="lazy"></button><button type="button" data-photo="3" aria-label="Option 2, photo 3 of 32"><img src="img/s2-3.jpg" alt="" loading="lazy"></button><button type="button" data-photo="4" aria-label="Option 2, photo 4 of 32"><img src="img/s2-4.jpg" alt="" loading="lazy"></button><button type="button" data-photo="5" aria-label="Option 2, photo 5 of 32"><img src="img/s2-5.jpg" alt="" loading="lazy"></button></div>
         <ul><li>2 bedrooms, 2.5 baths</li><li>Also Silverthorne. More reviews, and it&#39;s a little smaller.</li><li>Located closer to civilization, so we can just hop outside and get coffee.</li></ul>
         <div class="acts">
-          <a class="vote" href="sms:?&body=My%20vote%20for%20Colorado%3A%20Option%202%2C%20the%20modern%20Silverthorne%20townhome%20with%20the%20rooftop%20hot%20tub%20and%20garage%20%28Airbnb%29.">Vote for this one</a>
-          <a class="see" href="https://www.airbnb.com/rooms/890524828509549914?adults=2&amp;check_in=2027-01-07&amp;check_out=2027-01-10" target="_blank" rel="noopener">See the listing on Airbnb</a>
+          <button type="button" class="vote">Vote for this one</button>
+          <button type="button" class="see" data-photo="1">See all 32 photos</button>
         </div>
       </article>
-      <article class="stay" data-vote="3" data-msg="My vote for Colorado: Option 3, the Frisco half duplex near Main Street with the private hot tub (Vrbo).">
-        <div class="tag"><span>Option 3</span><span>Vrbo</span></div>
+      <article class="stay" data-vote="3" data-photos="30">
+        <div class="tag"><span>Option 3</span><span>30 photos</span></div>
         <h3>Half duplex near Main St, private hot tub, garage</h3>
         <p class="town">Frisco, Colorado</p>
-        <div class="thumbs"><a href="https://www.vrbo.com/734685?chkin=2027-01-07&amp;chkout=2027-01-10&amp;adults=2" target="_blank" rel="noopener"><img src="https://media.vrbo.com/lodging/22000000/21870000/21863200/21863183/bceb4edb.jpg?impolicy=resizecrop&amp;rw=720&amp;ra=fit" alt="Option 3 photo 1" loading="lazy" referrerpolicy="no-referrer"></a><a href="https://www.vrbo.com/734685?chkin=2027-01-07&amp;chkout=2027-01-10&amp;adults=2" target="_blank" rel="noopener"><img src="https://media.vrbo.com/lodging/22000000/21870000/21863200/21863183/c6755dab.jpg?impolicy=resizecrop&amp;rw=720&amp;ra=fit" alt="Option 3 photo 2" loading="lazy" referrerpolicy="no-referrer"></a><a href="https://www.vrbo.com/734685?chkin=2027-01-07&amp;chkout=2027-01-10&amp;adults=2" target="_blank" rel="noopener"><img src="https://media.vrbo.com/lodging/22000000/21870000/21863200/21863183/0d3aac5e.jpg?impolicy=resizecrop&amp;rw=720&amp;ra=fit" alt="Option 3 photo 3" loading="lazy" referrerpolicy="no-referrer"></a></div>
+        <div class="thumbs"><button type="button" data-photo="1" aria-label="Option 3, photo 1 of 30"><img src="img/s3-1.jpg" alt="" loading="lazy"></button><button type="button" data-photo="2" aria-label="Option 3, photo 2 of 30"><img src="img/s3-2.jpg" alt="" loading="lazy"></button><button type="button" data-photo="3" aria-label="Option 3, photo 3 of 30"><img src="img/s3-3.jpg" alt="" loading="lazy"></button><button type="button" data-photo="4" aria-label="Option 3, photo 4 of 30"><img src="img/s3-4.jpg" alt="" loading="lazy"></button><button type="button" data-photo="5" aria-label="Option 3, photo 5 of 30"><img src="img/s3-5.jpg" alt="" loading="lazy"></button></div>
         <ul><li>3 bedrooms, 3 baths</li><li>This one is in Frisco.</li><li>It&#39;s a cozier home, but the hot tub is under the deck, so if it does snow, we&#39;re not gonna get the frozen head experience =(</li></ul>
         <div class="acts">
-          <a class="vote" href="sms:?&body=My%20vote%20for%20Colorado%3A%20Option%203%2C%20the%20Frisco%20half%20duplex%20near%20Main%20Street%20with%20the%20private%20hot%20tub%20%28Vrbo%29.">Vote for this one</a>
-          <a class="see" href="https://www.vrbo.com/734685?chkin=2027-01-07&amp;chkout=2027-01-10&amp;adults=2" target="_blank" rel="noopener">See the listing on Vrbo</a>
+          <button type="button" class="vote">Vote for this one</button>
+          <button type="button" class="see" data-photo="1">See all 30 photos</button>
         </div>
       </article>
     </div>
-    <div class="note-card reveal"><b>Doug&#39;s note:</b> the Vrbo (Option 3) is the only one in the town of Frisco. Options 1 and 2 are both in Silverthorne.</div>
-    <p class="votehelp reveal">Tapping a vote opens a text with your pick already written. Send it to Doug.</p>
-    <p class="votehelp" hidden>No text app on this device? <button type="button" data-copyvote>copy it instead</button></p>
+    <div class="note-card reveal"><b>Doug&#39;s note:</b> Option 3 is the only one in the town of Frisco. Options 1 and 2 are both in Silverthorne.</div>
+    <p class="votehelp" data-votemsg role="status">One vote. Tap a button, then tap it again to confirm.</p>
   </div>
 </section>
 
@@ -682,32 +693,76 @@
       try { cb.checked = localStorage.getItem(k) === "1"; } catch (e) {}
       cb.addEventListener("change", function () { try { localStorage.setItem(k, cb.checked ? "1" : "0"); } catch (e) {} });
     });
-    // stay vote: tapping a vote opens a prefilled text; this device remembers the pick
+    // stay vote: one vote per device, recorded quietly in a form only Doug can read
+    var VOTE_URL = "https://docs.google.com/forms/d/e/1FAIpQLSffQYHT7g3O4TYbE_oSuXo0ur6CU3-8TsG7nxTQXa0Qdljl0Q/formResponse";
+    var VOTE_KEY = "denver-stay-vote-v2";
     var stays = app.querySelectorAll(".stay[data-vote]");
-    var copyBtn = app.querySelector("[data-copyvote]");
-    var mark = function (id) {
-      stays.forEach(function (s) {
-        var on = s.getAttribute("data-vote") === id;
-        s.classList.toggle("picked", on);
-        var v = s.querySelector(".vote"); if (v) v.textContent = on ? "Your pick · send again" : "Vote for this one";
-      });
-      if (copyBtn) copyBtn.parentNode.hidden = !id;
+    var vmsg = app.querySelector("[data-votemsg]");
+    var say = function (t, cls) { if (vmsg) { vmsg.textContent = t; vmsg.className = "votehelp" + (cls ? " " + cls : ""); } };
+    var getVote = function () {
+      try { var v = localStorage.getItem(VOTE_KEY); if (v) return v; } catch (e) {}
+      var m = document.cookie.match(/(?:^|; )denverstayvote=(\d)/); return m ? m[1] : null;
     };
-    var picked = null; try { picked = localStorage.getItem("denver-stay-vote"); } catch (e) {}
-    mark(picked);
+    var setVote = function (id) {
+      try { localStorage.setItem(VOTE_KEY, id); } catch (e) {}
+      document.cookie = "denverstayvote=" + id + "; max-age=31536000; path=/; SameSite=Lax";
+    };
+    var lockVote = function (id) {
+      stays.forEach(function (s) {
+        var on = s.getAttribute("data-vote") === id, v = s.querySelector(".vote");
+        s.classList.toggle("picked", on);
+        v.disabled = true; v.classList.remove("confirm");
+        v.textContent = on ? "✓ Your vote" : "Voting closed";
+      });
+      say("Vote sent: Option " + id + ". Doug has it.", "done");
+    };
+    var voted = getVote(), armed = null, armTimer = null, sending = false;
+    if (voted) lockVote(voted);
     stays.forEach(function (s) {
-      var v = s.querySelector(".vote"); if (!v) return;
+      var v = s.querySelector(".vote"), id = s.getAttribute("data-vote");
       v.addEventListener("click", function () {
-        picked = s.getAttribute("data-vote");
-        try { localStorage.setItem("denver-stay-vote", picked); } catch (e) {}
-        mark(picked);
+        if (getVote() || sending) return;
+        if (armed !== id) {  // first tap arms, second tap sends
+          stays.forEach(function (o) { var b = o.querySelector(".vote"); b.classList.remove("confirm"); b.textContent = "Vote for this one"; });
+          armed = id; v.classList.add("confirm"); v.textContent = "Tap again to confirm";
+          clearTimeout(armTimer);
+          armTimer = setTimeout(function () { if (armed === id && !sending) { armed = null; v.classList.remove("confirm"); v.textContent = "Vote for this one"; } }, 6000);
+          return;
+        }
+        sending = true; clearTimeout(armTimer); v.textContent = "Sending";
+        fetch(VOTE_URL, { method: "POST", mode: "no-cors", body: new URLSearchParams({ "entry.74416369": "Option " + id }) })
+          .then(function () { setVote(id); lockVote(id); })
+          .catch(function () { sending = false; armed = null; v.classList.remove("confirm"); v.textContent = "Vote for this one"; say("That did not go through. Check your connection and try again.", "err"); });
       });
     });
-    if (copyBtn) copyBtn.addEventListener("click", function () {
-      var s = app.querySelector('.stay[data-vote="' + picked + '"]'); if (!s) return;
-      var text = s.getAttribute("data-msg");
-      var done = function () { copyBtn.textContent = "copied"; setTimeout(function () { copyBtn.textContent = "copy it instead"; }, 1800); };
-      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, function () {});
+
+    // photo viewer
+    var lb = null, lbSet = null, lbN = 0, lbI = 1, lbX = null;
+    var lbShow = function () {
+      lb.querySelector("img").src = "img/s" + lbSet + "-" + lbI + "-lg.jpg";
+      lb.querySelector("[data-count]").textContent = "Option " + lbSet + " · " + lbI + " / " + lbN;
+      var pre = new Image(); pre.src = "img/s" + lbSet + "-" + (lbI % lbN + 1) + "-lg.jpg";
+    };
+    var lbStep = function (d) { lbI = (lbI - 1 + d + lbN) % lbN + 1; lbShow(); };
+    var lbClose = function () { if (lb) { lb.remove(); lb = null; document.body.style.overflow = ""; } };
+    var lbOpen = function (set, n, i) {
+      lbSet = set; lbN = n; lbI = i;
+      lb = document.createElement("div"); lb.className = "lb"; lb.setAttribute("role", "dialog"); lb.setAttribute("aria-label", "Photos");
+      lb.innerHTML = '<div class="lb-top"><span data-count></span><button type="button" data-close>Close</button></div><div class="lb-stage"><img alt=""></div><div class="lb-nav"><button type="button" data-prev>Prev</button><button type="button" data-next>Next</button></div>';
+      document.body.appendChild(lb); document.body.style.overflow = "hidden";
+      lb.querySelector("[data-close]").addEventListener("click", lbClose);
+      lb.querySelector("[data-prev]").addEventListener("click", function () { lbStep(-1); });
+      lb.querySelector("[data-next]").addEventListener("click", function () { lbStep(1); });
+      lb.querySelector(".lb-stage").addEventListener("click", function (e) { if (e.target.tagName !== "IMG") lbClose(); else lbStep(1); });
+      lb.addEventListener("touchstart", function (e) { lbX = e.touches[0].clientX; }, { passive: true });
+      lb.addEventListener("touchend", function (e) { if (lbX === null) return; var dx = e.changedTouches[0].clientX - lbX; lbX = null; if (Math.abs(dx) > 40) lbStep(dx < 0 ? 1 : -1); });
+      lbShow();
+    };
+    document.addEventListener("keydown", function (e) { if (!lb) return; if (e.key === "Escape") lbClose(); if (e.key === "ArrowRight") lbStep(1); if (e.key === "ArrowLeft") lbStep(-1); });
+    stays.forEach(function (s) {
+      s.querySelectorAll("[data-photo]").forEach(function (b) {
+        b.addEventListener("click", function () { lbOpen(s.getAttribute("data-vote"), +s.getAttribute("data-photos"), +b.getAttribute("data-photo")); });
+      });
     });
     var lock = app.querySelector("[data-lock]");
     if (lock) lock.addEventListener("click", function () { forget(); location.reload(); });
