@@ -261,6 +261,33 @@
   .pack input:checked::after { content: ""; width: 9px; height: 5px; border-left: 2px solid var(--void); border-bottom: 2px solid var(--void); transform: rotate(-45deg) translate(1px, -1px); }
   .pack input:checked + span { color: var(--dim-2); text-decoration: line-through; }
 
+  /* booked status */
+  .cover .status { display: inline-block; margin: 22px 0 0; padding: 9px 14px; border: 1px solid rgba(47,158,91,.6); color: #8fe0ad; font: 500 12px/1.4 var(--mono); letter-spacing: .16em; text-transform: uppercase; background: rgba(6,7,10,.45); }
+  .pass .fine.ok { color: #1c7a43; font-weight: 600; }
+
+  /* stay vote */
+  .stays { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; margin-top: 10px; }
+  @media (max-width: 960px) { .stays { grid-template-columns: 1fr; } }
+  .stay { display: flex; flex-direction: column; border: 1px solid var(--line); background: var(--void-2); padding: 20px 20px 22px; }
+  .stay.picked { border-color: var(--amber); box-shadow: 0 0 60px -24px rgba(255,180,94,.6); }
+  .stay .tag { font: 600 12px/1 var(--mono); letter-spacing: .3em; text-transform: uppercase; color: var(--amber); display: flex; justify-content: space-between; gap: 10px; }
+  .stay .tag span:last-child { color: var(--dim); letter-spacing: .14em; }
+  .stay h3 { font: 800 22px/1.2 var(--display); letter-spacing: -.02em; margin: 14px 0 6px; }
+  .stay .town { font: 600 13px/1.4 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ice); margin: 0 0 14px; }
+  .thumbs { display: grid; grid-template-columns: 2fr 1fr; grid-template-rows: 1fr 1fr; gap: 6px; aspect-ratio: 3 / 2; margin-bottom: 16px; }
+  .thumbs a { display: block; overflow: hidden; background: var(--wall); }
+  .thumbs a:first-child { grid-row: 1 / 3; }
+  .thumbs img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .stay ul { list-style: none; margin: 0 0 18px; padding: 0; font-size: 15px; line-height: 1.5; color: #c3cbdc; }
+  .stay li { padding: 6px 0; border-bottom: 1px solid rgba(217,232,255,.08); }
+  .stay li b { color: var(--snow); font-weight: 600; }
+  .stay .acts { margin-top: auto; display: grid; gap: 10px; }
+  .stay .vote { display: block; text-align: center; background: var(--snow); color: var(--void); text-decoration: none; border-radius: 2px; font: 600 13px/1 var(--mono); letter-spacing: .24em; text-transform: uppercase; padding: 16px 12px; }
+  .stay.picked .vote { background: var(--amber); }
+  .stay .see { text-align: center; font: 500 12px/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; padding: 8px; }
+  .votehelp { font: 400 14px/1.6 var(--mono); color: var(--dim); margin: 22px 0 0; }
+  .votehelp button { background: none; border: 0; padding: 0; color: var(--ice); font: inherit; text-decoration: underline; cursor: pointer; }
+
   footer { padding: 70px 0 110px; text-align: center; border-top: 1px solid var(--line); }
   footer p { font: 400 13px/1.7 var(--mono); color: var(--dim-2); letter-spacing: .08em; margin: 0 0 18px; }
   footer button { background: none; border: 1px solid var(--line); color: var(--dim); font: 500 11px/1 var(--mono); letter-spacing: .3em; text-transform: uppercase; padding: 12px 18px; cursor: pointer; }
@@ -278,6 +305,7 @@
   <div class="cover-inner">
     <h1>COLORADO</h1>
     <p class="dates">January 7 to 11, 2027</p>
+    <p class="status">&#10003; Austin flights booked &#183; Nov 29</p>
     <div class="timecode" data-countdown="2027-01-07T06:30:00-06:00" aria-label="Countdown to the first flight">
       <small>T&#8209;minus</small><b>00:00:00:00</b>
     </div>
@@ -302,13 +330,13 @@
         <p class="fine">Local times. Not booked.</p>
       </div>
       <div class="pass">
-        <div class="label"><span>Southwest</span><span>Nonstop</span></div>
+        <div class="label"><span>Southwest</span><span>Booked</span></div>
         <div class="name">austin</div>
         <div class="leg"><div class="when">Out &#183; Thu, Jan 7</div>
           <div class="code">AUS<small>6:35 AM</small></div><div class="mid">WN 1182<br>2 hr 25 min</div><div class="code r">DEN<small>8:00 AM</small></div></div>
         <div class="leg"><div class="when">Back &#183; Mon, Jan 11</div>
-          <div class="code">DEN<small>9:15 AM</small></div><div class="mid">WN 1389<br>2 hr 10 min</div><div class="code r">AUS<small>12:25 PM</small></div></div>
-        <p class="fine">Local times. Not booked.</p>
+          <div class="code">DEN<small>6:45 PM</small></div><div class="mid">WN 1395<br>2 hr 5 min</div><div class="code r">AUS<small>9:50 PM</small></div></div>
+        <p class="fine ok">&#10003; Booked Nov 29. Local times.</p>
       </div>
     </div>
     <div class="mapcard reveal">
@@ -328,7 +356,7 @@
     <div class="facts">
       <div class="fact"><h3>When</h3><p>Thu, Jan 7 to<br>Mon, Jan 11, 2027</p></div>
       <div class="fact"><h3>Ski</h3><p>Loveland, then Copper or Denver</p></div>
-      <div class="fact"><h3>Stay</h3><p>Silverthorne, then Denver<small>Not booked</small></p></div>
+      <div class="fact"><h3>Stay</h3><p>Silverthorne or Frisco, then Denver<small>Vote below</small></p></div>
       <div class="fact"><h3>Altitude</h3><p>10,800 ft at the base</p></div>
     </div>
   </div>
@@ -336,9 +364,58 @@
 
 <nav class="daynav" aria-label="Days">
   <div class="wrap">
-    <a href="#d1">01 Thu</a><a href="#d2">02 Fri</a><a href="#d3">03 Sat</a><a href="#d4">04 Sun</a><a href="#d5">05 Mon</a><a href="#pack">Pack</a>
+    <a href="#stay">Stay</a><a href="#d1">01 Thu</a><a href="#d2">02 Fri</a><a href="#d3">03 Sat</a><a href="#d4">04 Sun</a><a href="#d5">05 Mon</a><a href="#pack">Pack</a>
   </div>
 </nav>
+
+<!-- ============================================================ STAY -->
+<section class="day" id="stay">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="dayhead"><span class="dayno">Vote &#183; Where we stay</span></div>
+      <h2>stay.</h2>
+      <p class="sub">Three nights, Thu Jan 7 to Sun Jan 10. Pick one.</p>
+    </div>
+    <div class="stays reveal">
+      <article class="stay" data-vote="1" data-msg="My vote for Colorado: Option 1, the Silverthorne townhome with the private rooftop hot tub (Airbnb, $1,300).">
+        <div class="tag"><span>Option 1</span><span>Airbnb</span></div>
+        <h3>Luxury townhome with a private rooftop hot tub</h3>
+        <p class="town">Silverthorne, Colorado</p>
+        <div class="thumbs"><a href="https://www.airbnb.com/rooms/1792901932022618625?adults=2&amp;check_in=2027-01-07&amp;check_out=2027-01-10" target="_blank" rel="noopener"><img src="https://a0.muscache.com/im/pictures/hosting/Hosting-1792901932022618625/original/cc16ec6a-5977-42c8-9d84-856ba80763f9.jpeg?im_w=720" alt="Option 1 photo 1" loading="lazy" referrerpolicy="no-referrer"></a><a href="https://www.airbnb.com/rooms/1792901932022618625?adults=2&amp;check_in=2027-01-07&amp;check_out=2027-01-10" target="_blank" rel="noopener"><img src="https://a0.muscache.com/im/pictures/hosting/Hosting-1792901932022618625/original/326af47e-f006-4318-9ab1-ab398bb915e3.jpeg?im_w=720" alt="Option 1 photo 2" loading="lazy" referrerpolicy="no-referrer"></a><a href="https://www.airbnb.com/rooms/1792901932022618625?adults=2&amp;check_in=2027-01-07&amp;check_out=2027-01-10" target="_blank" rel="noopener"><img src="https://a0.muscache.com/im/pictures/hosting/Hosting-1792901932022618625/original/c8795698-d758-40d5-b992-759c0532162a.jpeg?im_w=720" alt="Option 1 photo 3" loading="lazy" referrerpolicy="no-referrer"></a></div>
+        <ul><li><b>$1,300</b> for 3 nights</li><li>3 bedrooms, 3.5 baths</li><li>New listing, 1 review</li><li>About 20 min to Loveland</li></ul>
+        <div class="acts">
+          <a class="vote" href="sms:?&body=My%20vote%20for%20Colorado%3A%20Option%201%2C%20the%20Silverthorne%20townhome%20with%20the%20private%20rooftop%20hot%20tub%20%28Airbnb%2C%20%241%2C300%29.">Vote for this one</a>
+          <a class="see" href="https://www.airbnb.com/rooms/1792901932022618625?adults=2&amp;check_in=2027-01-07&amp;check_out=2027-01-10" target="_blank" rel="noopener">See the listing on Airbnb</a>
+        </div>
+      </article>
+      <article class="stay" data-vote="2" data-msg="My vote for Colorado: Option 2, the modern Silverthorne townhome with the rooftop hot tub and garage (Airbnb, $1,277).">
+        <div class="tag"><span>Option 2</span><span>Airbnb</span></div>
+        <h3>Modern townhome, rooftop hot tub, garage</h3>
+        <p class="town">Silverthorne, Colorado</p>
+        <div class="thumbs"><a href="https://www.airbnb.com/rooms/890524828509549914?adults=2&amp;check_in=2027-01-07&amp;check_out=2027-01-10" target="_blank" rel="noopener"><img src="https://a0.muscache.com/im/pictures/prohost-api/Hosting-890524828509549914/original/7b024772-23dc-4547-be5e-2ffe675c927f.jpeg?im_w=720" alt="Option 2 photo 1" loading="lazy" referrerpolicy="no-referrer"></a><a href="https://www.airbnb.com/rooms/890524828509549914?adults=2&amp;check_in=2027-01-07&amp;check_out=2027-01-10" target="_blank" rel="noopener"><img src="https://a0.muscache.com/im/pictures/prohost-api/Hosting-890524828509549914/original/0c648023-f04d-4786-8a04-9aa248974dff.jpeg?im_w=720" alt="Option 2 photo 2" loading="lazy" referrerpolicy="no-referrer"></a><a href="https://www.airbnb.com/rooms/890524828509549914?adults=2&amp;check_in=2027-01-07&amp;check_out=2027-01-10" target="_blank" rel="noopener"><img src="https://a0.muscache.com/im/pictures/prohost-api/Hosting-890524828509549914/original/0e524489-d4f0-46d0-8693-f75dd05bb5c8.jpeg?im_w=720" alt="Option 2 photo 3" loading="lazy" referrerpolicy="no-referrer"></a></div>
+        <ul><li><b>$1,277</b> for 3 nights</li><li>2 bedrooms, 2.5 baths</li><li>4.93 stars, 57 reviews</li><li>About 20 min to Loveland</li></ul>
+        <div class="acts">
+          <a class="vote" href="sms:?&body=My%20vote%20for%20Colorado%3A%20Option%202%2C%20the%20modern%20Silverthorne%20townhome%20with%20the%20rooftop%20hot%20tub%20and%20garage%20%28Airbnb%2C%20%241%2C277%29.">Vote for this one</a>
+          <a class="see" href="https://www.airbnb.com/rooms/890524828509549914?adults=2&amp;check_in=2027-01-07&amp;check_out=2027-01-10" target="_blank" rel="noopener">See the listing on Airbnb</a>
+        </div>
+      </article>
+      <article class="stay" data-vote="3" data-msg="My vote for Colorado: Option 3, the Frisco half duplex near Main Street with the private hot tub (Vrbo, $1,360).">
+        <div class="tag"><span>Option 3</span><span>Vrbo</span></div>
+        <h3>Half duplex near Main St, private hot tub, garage</h3>
+        <p class="town">Frisco, Colorado</p>
+        <div class="thumbs"><a href="https://www.vrbo.com/734685?chkin=2027-01-07&amp;chkout=2027-01-10&amp;adults=2" target="_blank" rel="noopener"><img src="https://media.vrbo.com/lodging/22000000/21870000/21863200/21863183/bceb4edb.jpg?impolicy=resizecrop&amp;rw=720&amp;ra=fit" alt="Option 3 photo 1" loading="lazy" referrerpolicy="no-referrer"></a><a href="https://www.vrbo.com/734685?chkin=2027-01-07&amp;chkout=2027-01-10&amp;adults=2" target="_blank" rel="noopener"><img src="https://media.vrbo.com/lodging/22000000/21870000/21863200/21863183/c6755dab.jpg?impolicy=resizecrop&amp;rw=720&amp;ra=fit" alt="Option 3 photo 2" loading="lazy" referrerpolicy="no-referrer"></a><a href="https://www.vrbo.com/734685?chkin=2027-01-07&amp;chkout=2027-01-10&amp;adults=2" target="_blank" rel="noopener"><img src="https://media.vrbo.com/lodging/22000000/21870000/21863200/21863183/0d3aac5e.jpg?impolicy=resizecrop&amp;rw=720&amp;ra=fit" alt="Option 3 photo 3" loading="lazy" referrerpolicy="no-referrer"></a></div>
+        <ul><li><b>$1,360</b> for 3 nights</li><li>3 bedrooms, 3 baths</li><li>9.4 out of 10, 11 reviews</li><li>Walk to Main Street</li></ul>
+        <div class="acts">
+          <a class="vote" href="sms:?&body=My%20vote%20for%20Colorado%3A%20Option%203%2C%20the%20Frisco%20half%20duplex%20near%20Main%20Street%20with%20the%20private%20hot%20tub%20%28Vrbo%2C%20%241%2C360%29.">Vote for this one</a>
+          <a class="see" href="https://www.vrbo.com/734685?chkin=2027-01-07&amp;chkout=2027-01-10&amp;adults=2" target="_blank" rel="noopener">See the listing on Vrbo</a>
+        </div>
+      </article>
+    </div>
+    <div class="note-card reveal"><b>Doug&#39;s note:</b> the Vrbo (Option 3) is the only one in the town of Frisco. Options 1 and 2 are both in Silverthorne.</div>
+    <p class="votehelp reveal">Tapping a vote opens a text with your pick already written. Send it to Doug. Prices are the listed totals for 2 guests on Nov 29, before any extra taxes or fees.</p>
+    <p class="votehelp" hidden>No text app on this device? <button type="button" data-copyvote>copy it instead</button></p>
+  </div>
+</section>
 
 <!-- ============================================================ DAY 1 -->
 <section class="day" id="d1">
@@ -461,7 +538,7 @@
       <li class="blk"><time>6:45 AM</time><div><h4>Leave for the airport</h4><p>About 35 min</p></div></li>
       <li class="blk"><time>7:30 AM</time><div><h4>Return rental car</h4></div></li>
       <li class="blk flight"><time>9:00 AM</time><div><h4>DEN to STL</h4><p>Southwest WN 2133, lands 12:05 PM</p></div></li>
-      <li class="blk flight"><time>9:15 AM</time><div><h4>DEN to AUS</h4><p>Southwest WN 1389, lands 12:25 PM</p></div></li>
+      <li class="blk flight"><time>6:45 PM</time><div><h4>DEN to AUS</h4><p>Southwest WN 1395, lands 9:50 PM. Booked.</p></div></li>
     </ol>
   </div>
 </section>
@@ -487,7 +564,7 @@
       <li><label><input type="checkbox"><span>Ibuprofen</span></label></li>
       <li><label><input type="checkbox"><span>Phone charger and battery</span></label></li>
     </ul>
-    <div class="note-card"><b>To book:</b> flights, rental car, Loveland 4&#8209;Pak, Silverthorne (2 nights), Denver (2 nights), Copper tickets (Option A only).</div>
+    <div class="note-card"><b>To book:</b> St. Louis flights, rental car, Loveland 4&#8209;Pak, mountain house (3 nights, see the vote), Denver, Copper tickets (Option A only).</div>
   </div>
 </section>
 
@@ -604,6 +681,33 @@
       var k = "denver-pack-" + i;
       try { cb.checked = localStorage.getItem(k) === "1"; } catch (e) {}
       cb.addEventListener("change", function () { try { localStorage.setItem(k, cb.checked ? "1" : "0"); } catch (e) {} });
+    });
+    // stay vote: tapping a vote opens a prefilled text; this device remembers the pick
+    var stays = app.querySelectorAll(".stay[data-vote]");
+    var copyBtn = app.querySelector("[data-copyvote]");
+    var mark = function (id) {
+      stays.forEach(function (s) {
+        var on = s.getAttribute("data-vote") === id;
+        s.classList.toggle("picked", on);
+        var v = s.querySelector(".vote"); if (v) v.textContent = on ? "Your pick · send again" : "Vote for this one";
+      });
+      if (copyBtn) copyBtn.parentNode.hidden = !id;
+    };
+    var picked = null; try { picked = localStorage.getItem("denver-stay-vote"); } catch (e) {}
+    mark(picked);
+    stays.forEach(function (s) {
+      var v = s.querySelector(".vote"); if (!v) return;
+      v.addEventListener("click", function () {
+        picked = s.getAttribute("data-vote");
+        try { localStorage.setItem("denver-stay-vote", picked); } catch (e) {}
+        mark(picked);
+      });
+    });
+    if (copyBtn) copyBtn.addEventListener("click", function () {
+      var s = app.querySelector('.stay[data-vote="' + picked + '"]'); if (!s) return;
+      var text = s.getAttribute("data-msg");
+      var done = function () { copyBtn.textContent = "copied"; setTimeout(function () { copyBtn.textContent = "copy it instead"; }, 1800); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, function () {});
     });
     var lock = app.querySelector("[data-lock]");
     if (lock) lock.addEventListener("click", function () { forget(); location.reload(); });
