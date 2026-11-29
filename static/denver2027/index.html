@@ -283,7 +283,6 @@
   .stay li b { color: var(--snow); font-weight: 600; }
   .stay .acts { margin-top: auto; display: grid; gap: 10px; }
   .stay .vote { display: block; width: 100%; text-align: center; background: var(--snow); color: var(--void); border: 0; border-radius: 2px; font: 600 13px/1 var(--mono); letter-spacing: .24em; text-transform: uppercase; padding: 16px 12px; cursor: pointer; }
-  .stay .vote.confirm { background: var(--amber); }
   .stay .vote:disabled { cursor: default; opacity: .35; }
   .stay.picked .vote { background: var(--amber); opacity: 1; }
   .stay .see { background: none; border: 0; color: var(--ice); text-decoration: underline; cursor: pointer; text-align: center; font: 500 12px/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; padding: 8px; }
@@ -386,7 +385,7 @@
     <div class="reveal">
       <div class="dayhead"><span class="dayno">Krista, let me know which one looks better!</span></div>
       <h2>stay.</h2>
-      <p class="sub">Three nights, Thu Jan 7 to Sun Jan 10. Pick one.</p>
+      <p class="sub">Three nights, Thu Jan 7 to Sun Jan 10.</p>
     </div>
     <div class="stays reveal">
       <article class="stay" data-vote="1" data-photos="46">
@@ -416,15 +415,14 @@
         <h3>Half duplex near Main St, private hot tub, garage</h3>
         <p class="town">Frisco, Colorado</p>
         <div class="thumbs"><button type="button" data-photo="1" aria-label="Option 3, photo 1 of 30"><img src="img/s3-1.jpg" alt="" loading="lazy"></button><button type="button" data-photo="2" aria-label="Option 3, photo 2 of 30"><img src="img/s3-2.jpg" alt="" loading="lazy"></button><button type="button" data-photo="3" aria-label="Option 3, photo 3 of 30"><img src="img/s3-3.jpg" alt="" loading="lazy"></button><button type="button" data-photo="4" aria-label="Option 3, photo 4 of 30"><img src="img/s3-4.jpg" alt="" loading="lazy"></button><button type="button" data-photo="5" aria-label="Option 3, photo 5 of 30"><img src="img/s3-5.jpg" alt="" loading="lazy"></button></div>
-        <ul><li>3 bedrooms, 3 baths</li><li>This one is in Frisco.</li><li>It&#39;s a cozier home, but the hot tub is under the deck, so if it does snow, we&#39;re not gonna get the frozen head experience =(</li></ul>
+        <ul><li>3 bedrooms, 3 baths</li><li>This is the only one in the town of Frisco. Options 1 and 2 are both in Silverthorne. It&#39;s a cozier home, but the hot tub is under the deck, so if it does snow, we&#39;re not gonna get the frozen head experience =(</li></ul>
         <div class="acts">
           <button type="button" class="vote">Vote for this one</button>
           <button type="button" class="see" data-photo="1">See all 30 photos</button>
         </div>
       </article>
     </div>
-    <div class="note-card reveal"><b>Doug&#39;s note:</b> Option 3 is the only one in the town of Frisco. Options 1 and 2 are both in Silverthorne.</div>
-    <p class="votehelp" data-votemsg role="status">One vote. Tap a button, then tap it again to confirm.</p>
+    <p class="votehelp" data-votemsg role="status">Tap to vote. Tap your vote again to undo it.</p>
   </div>
 </section>
 
@@ -693,46 +691,48 @@
       try { cb.checked = localStorage.getItem(k) === "1"; } catch (e) {}
       cb.addEventListener("change", function () { try { localStorage.setItem(k, cb.checked ? "1" : "0"); } catch (e) {} });
     });
-    // stay vote: one vote per device, recorded quietly in a form only Doug can read
+    // stay vote: one vote per device (undo allowed), recorded quietly in a form only Doug can read
     var VOTE_URL = "https://docs.google.com/forms/d/e/1FAIpQLSffQYHT7g3O4TYbE_oSuXo0ur6CU3-8TsG7nxTQXa0Qdljl0Q/formResponse";
-    var VOTE_KEY = "denver-stay-vote-v2";
+    var VOTE_KEY = "denver-stay-vote-v3";
     var stays = app.querySelectorAll(".stay[data-vote]");
     var vmsg = app.querySelector("[data-votemsg]");
     var say = function (t, cls) { if (vmsg) { vmsg.textContent = t; vmsg.className = "votehelp" + (cls ? " " + cls : ""); } };
     var getVote = function () {
       try { var v = localStorage.getItem(VOTE_KEY); if (v) return v; } catch (e) {}
-      var m = document.cookie.match(/(?:^|; )denverstayvote=(\d)/); return m ? m[1] : null;
+      var m = document.cookie.match(/(?:^|; )denverstayvote3=(\d)/); return m ? m[1] : null;
     };
     var setVote = function (id) {
-      try { localStorage.setItem(VOTE_KEY, id); } catch (e) {}
-      document.cookie = "denverstayvote=" + id + "; max-age=31536000; path=/; SameSite=Lax";
+      try { if (id) localStorage.setItem(VOTE_KEY, id); else localStorage.removeItem(VOTE_KEY); } catch (e) {}
+      document.cookie = "denverstayvote3=" + (id || "") + "; max-age=" + (id ? 31536000 : 0) + "; path=/; SameSite=Lax";
     };
-    var lockVote = function (id) {
+    var paint = function (id) {  // id = the current vote, or null for none
       stays.forEach(function (s) {
         var on = s.getAttribute("data-vote") === id, v = s.querySelector(".vote");
         s.classList.toggle("picked", on);
-        v.disabled = true; v.classList.remove("confirm");
-        v.textContent = on ? "✓ Your vote" : "Voting closed";
+        v.disabled = !!id && !on;
+        v.textContent = on ? "✓ Your vote · tap to undo" : "Vote for this one";
       });
-      say("Vote sent: Option " + id + ". Doug has it.", "done");
     };
-    var voted = getVote(), armed = null, armTimer = null, sending = false;
-    if (voted) lockVote(voted);
+    var send = function (answer) {
+      return fetch(VOTE_URL, { method: "POST", mode: "no-cors", body: new URLSearchParams({ "entry.74416369": answer }) });
+    };
+    var sending = false;
+    paint(getVote());
+    if (getVote()) say("Vote sent: Option " + getVote() + ". Tap your vote to undo it.", "done");
     stays.forEach(function (s) {
       var v = s.querySelector(".vote"), id = s.getAttribute("data-vote");
       v.addEventListener("click", function () {
-        if (getVote() || sending) return;
-        if (armed !== id) {  // first tap arms, second tap sends
-          stays.forEach(function (o) { var b = o.querySelector(".vote"); b.classList.remove("confirm"); b.textContent = "Vote for this one"; });
-          armed = id; v.classList.add("confirm"); v.textContent = "Tap again to confirm";
-          clearTimeout(armTimer);
-          armTimer = setTimeout(function () { if (armed === id && !sending) { armed = null; v.classList.remove("confirm"); v.textContent = "Vote for this one"; } }, 6000);
-          return;
-        }
-        sending = true; clearTimeout(armTimer); v.textContent = "Sending";
-        fetch(VOTE_URL, { method: "POST", mode: "no-cors", body: new URLSearchParams({ "entry.74416369": "Option " + id }) })
-          .then(function () { setVote(id); lockVote(id); })
-          .catch(function () { sending = false; armed = null; v.classList.remove("confirm"); v.textContent = "Vote for this one"; say("That did not go through. Check your connection and try again.", "err"); });
+        if (sending) return;
+        var cur = getVote();
+        if (cur && cur !== id) return;
+        sending = true; v.textContent = "Sending";
+        var undo = cur === id;
+        send(undo ? "Unselected" : "Option " + id)
+          .then(function () {
+            sending = false; setVote(undo ? null : id); paint(undo ? null : id);
+            if (undo) say("Vote removed. Tap to vote again."); else say("Vote sent: Option " + id + ". Tap your vote to undo it.", "done");
+          })
+          .catch(function () { sending = false; paint(cur); say("That did not go through. Check your connection and try again.", "err"); });
       });
     });
 
